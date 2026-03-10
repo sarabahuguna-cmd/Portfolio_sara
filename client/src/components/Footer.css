@@ -1,0 +1,105 @@
+.footer {
+  position: relative;
+  background: linear-gradient(180deg, var(--cream) 0%, #f5e6f0 100%);
+  border-top: 1px solid var(--glass-border);
+  padding: 3.5rem 0 0;
+  overflow: hidden;
+}
+
+.footer-glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(212, 134, 139, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding-bottom: 2rem;
+}
+
+.footer-logo .logo-script {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--dusty-rose);
+  display: block;
+}
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+  font-style: italic;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.footer-nav a {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  transition: color 0.2s;
+}
+
+.footer-nav a:hover { color: var(--dusty-rose); }
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-mid);
+  font-size: 1rem;
+  transition: all 0.25s var(--ease-smooth);
+}
+
+.social-link:hover {
+  background: var(--grad-accent);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--glass-border);
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
+.heart {
+  color: var(--dusty-rose);
+  display: inline-block;
+  animation: pulse-glow 2s ease infinite;
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .footer-socials { justify-content: center; }
+}

@@ -1,0 +1,205 @@
+.projects { min-height: 100vh; }
+
+/* ─── HEADER ─────────────────────────────────── */
+.projects-header {
+  position: relative;
+  padding: calc(var(--nav-height) + 4rem) 0 4rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.projects-header-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--grad-hero);
+  z-index: 0;
+}
+
+.projects-header .container { position: relative; z-index: 1; }
+
+.projects-header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.projects-header h1 em {
+  color: var(--dusty-rose);
+  font-style: italic;
+}
+
+.projects-subtitle {
+  color: var(--text-mid);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.proj-deco {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.proj-deco-1 { top: 25%; left: 8%; animation-duration: 7s; }
+.proj-deco-2 { top: 50%; right: 10%; animation-duration: 5s; animation-delay: 1s; }
+.proj-deco-3 { bottom: 20%; left: 15%; animation-duration: 8s; animation-delay: 2s; }
+
+/* ─── FILTERS ────────────────────────────────── */
+.filter-tabs {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.filter-tab {
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--blush);
+  background: transparent;
+  color: var(--text-mid);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: none;
+  transition: all 0.25s var(--ease-smooth);
+}
+
+.filter-tab:hover {
+  border-color: var(--dusty-rose);
+  color: var(--dusty-rose);
+  background: rgba(212, 134, 139, 0.05);
+}
+
+.filter-tab.active {
+  background: var(--grad-accent);
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── GRID ───────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* ─── PROJECT CARD ───────────────────────────── */
+.project-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s;
+}
+
+.project-card:hover { box-shadow: var(--shadow-lg); }
+
+.project-card-header {
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.project-icon { font-size: 2.5rem; }
+
+.project-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.badge-creative { background: rgba(244, 194, 194, 0.5); color: var(--mauve); }
+.badge-technical { background: rgba(201, 184, 232, 0.5); color: var(--lavender-dark); }
+.badge-both { background: rgba(181, 201, 181, 0.5); color: #5a8a5a; }
+
+.project-card-body {
+  padding: 0.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.project-year {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.project-card-body h3 {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+
+.project-card-body p {
+  font-size: 0.875rem;
+  color: var(--text-mid);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(158, 79, 106, 0.07);
+  color: var(--text-mid);
+  border: 1px solid var(--blush);
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  transition: color 0.2s;
+  padding: 0.25rem 0;
+}
+
+.project-link:hover { color: var(--dusty-rose); }
+.project-link-live { color: var(--lavender-dark); }
+.project-link-live:hover { color: var(--mauve); }
+
+/* ─── EMPTY ──────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 4rem;
+  color: var(--text-light);
+}
+
+.empty-state span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .projects-grid { grid-template-columns: 1fr; }
+}
